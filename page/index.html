@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCL6PD9Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>Bảng Tin Game</title>
+  <meta name="description" content="Game tự làm — Home-made games.">
+  <meta name="theme-color" content="#fbf7ee">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Patrick+Hand&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead__bar">
+      <span id="issue"></span>
+      <span id="today"></span>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="vi">VI</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+    <h1 class="masthead__title" id="siteName"></h1>
+    <p class="masthead__tagline" id="tagline"></p>
+  </header>
+
+  <nav class="toolbar" aria-label="Filter">
+    <label class="search">
+      <span class="search__icon" aria-hidden="true">🔍</span>
+      <input id="q" type="search" autocomplete="off" data-i18n-placeholder="searchPh">
+      <kbd>/</kbd>
+    </label>
+    <div class="chips" id="chips"></div>
+  </nav>
+
+  <div class="layout">
+    <main id="board" class="board" aria-live="polite"></main>
+
+    <aside class="pinboard">
+      <svg class="lights" viewBox="0 0 280 36" aria-hidden="true">
+        <path class="lights__wire" d="M0 4 Q70 34 140 6 Q210 34 280 4"/>
+          <g class="bulb" style="--i:0" transform="rotate(-14 28 13.7)"><rect x="25.5" y="12.7" width="5" height="4.5" rx="1" class="bulb__cap"/><ellipse cx="28" cy="22.2" rx="4.2" ry="6"/></g>
+          <g class="bulb" style="--i:1" transform="rotate(-4 70 19.5)"><rect x="67.5" y="18.5" width="5" height="4.5" rx="1" class="bulb__cap"/><ellipse cx="70" cy="28" rx="4.2" ry="6"/></g>
+          <g class="bulb" style="--i:2" transform="rotate(10 112 14.9)"><rect x="109.5" y="13.9" width="5" height="4.5" rx="1" class="bulb__cap"/><ellipse cx="112" cy="23.4" rx="4.2" ry="6"/></g>
+          <g class="bulb" style="--i:3" transform="rotate(-10 168 14.9)"><rect x="165.5" y="13.9" width="5" height="4.5" rx="1" class="bulb__cap"/><ellipse cx="168" cy="23.4" rx="4.2" ry="6"/></g>
+          <g class="bulb" style="--i:4" transform="rotate(4 210 19.5)"><rect x="207.5" y="18.5" width="5" height="4.5" rx="1" class="bulb__cap"/><ellipse cx="210" cy="28" rx="4.2" ry="6"/></g>
+          <g class="bulb" style="--i:5" transform="rotate(14 252 13.7)"><rect x="249.5" y="12.7" width="5" height="4.5" rx="1" class="bulb__cap"/><ellipse cx="252" cy="22.2" rx="4.2" ry="6"/></g>
+      </svg>
+      <span class="pin" aria-hidden="true"></span>
+      <h2 class="pinboard__title" data-i18n="donateTitle"></h2>
+      <p class="pinboard__text" data-i18n="donateText"></p>
+  <button type="button" class="coffee" data-donate aria-haspopup="dialog">
+    <span class="coffee__cup" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <path class="coffee__steam" d="M24 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M40 6c-3 4 3 6 0 10"/>
+        <path class="coffee__body" d="M12 22h36v14c0 10-8 18-18 18s-18-8-18-18V22Z"/>
+        <path class="coffee__handle" d="M48 27h3a7 7 0 0 1 0 14h-4"/>
+        <path class="coffee__heart" d="M30 44c-5-3-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 6-8 9Z"/>
+        <path class="coffee__plate" d="M8 58h44"/>
+      </svg>
+    </span>
+    <span class="coffee__label" data-i18n="donateBtn"></span>
+  </button>
+      <p class="pinboard__thanks" data-i18n="thanks"></p>
+    </aside>
+  </div>
+
+  <dialog id="donateDlg" class="donate" tabindex="-1" autofocus>
+    <button type="button" class="donate__close" data-close aria-label="Close">✕</button>
+    <div class="dl" id="dlBox" hidden aria-live="polite"></div>
+    <h2 class="donate__title" data-i18n="donateTitle"></h2>
+    <p class="donate__text" data-i18n="donateText"></p>
+    <div class="donate__methods" id="donateMethods" role="tablist"></div>
+    <div class="donate__qr">
+      <img id="qrImg" alt="QR donate">
+      <p class="donate__qr-empty" id="qrEmpty" hidden></p>
+    </div>
+    <dl class="donate__info" id="donateInfo"></dl>
+    <div class="luck">
+      <button type="button" class="gift" id="gift" data-gift>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <g class="gift__lid">
+            <path class="gift__bow" d="M32 18c-4-8-14-11-15-5-1 5 8 6 15 5Zm0 0c4-8 14-11 15-5 1 5-8 6-15 5Z"/>
+            <rect class="gift__top" x="8" y="18" width="48" height="11" rx="2"/>
+            <rect class="gift__ribbon" x="28" y="18" width="8" height="11"/>
+          </g>
+          <rect class="gift__box" x="12" y="29" width="40" height="27" rx="2"/>
+          <rect class="gift__ribbon" x="28" y="29" width="8" height="27"/>
+        </svg>
+        <span class="gift__hint" data-i18n="openGift"></span>
+      </button>
+      <p class="donate__luck" id="luck" hidden></p>
+    </div>
+    <p class="donate__thanks" data-i18n="thanks"></p>
+  </dialog>
+
+  <footer class="footer">
+    <p class="footer__mail">✉ <a href="mailto:DuyNQ.BIZ@gmail.com">DuyNQ.BIZ@gmail.com</a></p>
+    <p class="footer__wish" id="wish"></p>
+    <div class="hearts" aria-hidden="true">
+      <svg viewBox="0 0 64 60"><path d="M32 54C20 45 6 34 5.5 20.5 5 11 12 4.5 19.5 5c6 .4 10 4.5 12.3 9.8C34.5 9 39 4.8 45 4.6c8-.3 14 6.3 13.4 15.6C57.6 34 44 45.5 32 54Z"/><path class="hearts__line" d="M31.5 53.2c-11-8.6-24.4-19-25-32.3M45.6 5.4c7.6.1 12.6 6.8 12 14.4"/><path class="hearts__shine" d="M15 14c-3 2.5-4 6-3.5 9"/></svg>
+      <svg viewBox="0 0 64 60"><path d="M32 54C20 45 6 34 5.5 20.5 5 11 12 4.5 19.5 5c6 .4 10 4.5 12.3 9.8C34.5 9 39 4.8 45 4.6c8-.3 14 6.3 13.4 15.6C57.6 34 44 45.5 32 54Z"/><path class="hearts__line" d="M31.5 53.2c-11-8.6-24.4-19-25-32.3M45.6 5.4c7.6.1 12.6 6.8 12 14.4"/><path class="hearts__shine" d="M15 14c-3 2.5-4 6-3.5 9"/></svg>
+      <svg viewBox="0 0 64 60"><path d="M32 54C20 45 6 34 5.5 20.5 5 11 12 4.5 19.5 5c6 .4 10 4.5 12.3 9.8C34.5 9 39 4.8 45 4.6c8-.3 14 6.3 13.4 15.6C57.6 34 44 45.5 32 54Z"/><path class="hearts__line" d="M31.5 53.2c-11-8.6-24.4-19-25-32.3M45.6 5.4c7.6.1 12.6 6.8 12 14.4"/><path class="hearts__shine" d="M15 14c-3 2.5-4 6-3.5 9"/></svg>
+    </div>
+  </footer>
+
+  <dialog id="gallery" class="gallery">
+    <div class="gallery__head">
+      <h3 id="gTitle"></h3>
+      <button type="button" class="gallery__close" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="gallery__stage">
+      <button type="button" class="gallery__nav" data-step="-1" aria-label="Previous">‹</button>
+      <img id="gImg" alt="">
+      <p class="gallery__msg" id="gMsg"></p>
+      <button type="button" class="gallery__nav" data-step="1" aria-label="Next">›</button>
+    </div>
+    <p class="gallery__count" id="gCount"></p>
+    <div class="gallery__thumbs" id="gThumbs"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="data/products.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
